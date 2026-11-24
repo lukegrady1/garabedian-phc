@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo_Narrow, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,17 +8,19 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { siteGraph } from "@/lib/schema";
 import "./globals.css";
 
-const archivoNarrow = Archivo_Narrow({
-  subsets: ["latin"],
+// Self-hosted variable fonts (latin subset, OFL-licensed, from Fontsource).
+// Avoids fetching Google Fonts at build time, which fails intermittently.
+const archivoNarrow = localFont({
+  src: "./fonts/archivo-narrow-variable.woff2",
   variable: "--font-archivo-narrow",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
-const outfit = Outfit({
-  subsets: ["latin"],
+const outfit = localFont({
+  src: "./fonts/outfit-variable.woff2",
   variable: "--font-outfit",
-  weight: ["300", "400", "700"],
+  weight: "100 900",
   display: "swap",
 });
 
