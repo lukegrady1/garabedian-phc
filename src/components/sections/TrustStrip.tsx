@@ -2,9 +2,10 @@
 
 import { Star } from "lucide-react";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { siteConfig } from "@/lib/site-config";
 
 const items = [
-  "4.2 Stars",
+  `${siteConfig.stats.rating} Stars`,
   "Family Owned Since 1916",
   "Licensed and Insured",
   "Upfront Pricing",

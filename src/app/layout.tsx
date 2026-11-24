@@ -4,6 +4,8 @@ import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteGraph } from "@/lib/schema";
 import "./globals.css";
 
 const archivoNarrow = Archivo_Narrow({
@@ -34,58 +36,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": siteConfig.primaryDomain,
-    url: siteConfig.primaryDomain,
-    name: siteConfig.businessName,
-    description: `${siteConfig.trade} for ${siteConfig.serviceArea}`,
-    telephone: siteConfig.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.street,
-      addressLocality: siteConfig.address.city,
-      addressRegion: siteConfig.address.state,
-      postalCode: siteConfig.address.zip,
-    },
-    areaServed: siteConfig.serviceAreaList.map((area) => ({
-      "@type": "City",
-      name: area,
-    })),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "07:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "08:00",
-        closes: "16:00",
-      },
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: siteConfig.stats.rating,
-      reviewCount: siteConfig.stats.projects,
-    },
-  };
-
   return (
     <html
       lang="en"
       className={`${archivoNarrow.variable} ${outfit.variable} scroll-smooth`}
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="min-h-screen flex flex-col antialiased">
+        <JsonLd data={siteGraph()} />
         <ScrollToTop />
         <Header />
         <main className="flex-1 mt-[72px]">{children}</main>

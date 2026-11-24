@@ -8,10 +8,14 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Guarantee } from "@/components/sections/Guarantee";
 import { FAQ } from "@/components/sections/FAQ";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/schema";
+import { faqs } from "@/lib/faq-content";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema(faqs)} />
       <Hero />
       <TrustStrip />
       <ServicesOverview />

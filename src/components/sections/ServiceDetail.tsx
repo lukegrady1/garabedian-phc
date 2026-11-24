@@ -5,10 +5,13 @@ import { siteConfig } from "@/lib/site-config";
 import { withBasePath } from "@/lib/base-path";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { ServiceContent } from "@/lib/services-content";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceDetailSchemas } from "@/lib/schema";
 
 export function ServiceDetail({ service }: { service: ServiceContent }) {
   return (
     <>
+      <JsonLd data={serviceDetailSchemas(service)} />
       {/* Hero */}
       <section className="relative w-full min-h-[360px] md:min-h-[460px] flex items-center overflow-hidden bg-primary text-white">
         <div className="absolute inset-0 z-0">

@@ -13,6 +13,8 @@ import { siteConfig } from "@/lib/site-config";
 import { withBasePath } from "@/lib/base-path";
 import { cn } from "@/lib/cn";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 // import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
@@ -24,6 +26,7 @@ const serviceAreaTags = siteConfig.serviceAreaList;
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Contact Us", path: "/contact" }])} />
       {/* Header Band */}
       <header className="bg-primary text-white">
         <div className="max-w-[1200px] mx-auto px-[20px] md:px-[40px] py-10 md:py-16">

@@ -6,6 +6,8 @@ import { siteConfig } from "@/lib/site-config";
 import { withBasePath } from "@/lib/base-path";
 import { cn } from "@/lib/cn";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Services", path: "/services" }])} />
       {/* Hero Section */}
       <FadeIn>
         <section className="w-full bg-primary py-[48px] md:py-[80px] px-[20px] md:px-[40px]">

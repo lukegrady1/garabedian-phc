@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Phone, AlertTriangle, Clock, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, servicePageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "24/7 Emergency Service",
@@ -11,6 +13,27 @@ export const metadata: Metadata = {
 export default function EmergencyPage() {
   return (
     <>
+      <JsonLd data={[
+          {
+            ...servicePageSchema({
+              name: "24/7 Emergency Plumbing & Heating",
+              serviceType: "Emergency plumbing and heating repair",
+              path: "/emergency",
+              description:
+                "Around-the-clock emergency response for burst pipes, leaks, no-heat calls, gas issues, and major system failures in Worcester and Central Massachusetts.",
+            }),
+            hoursAvailable: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday", "Tuesday", "Wednesday", "Thursday",
+                "Friday", "Saturday", "Sunday",
+              ],
+              opens: "00:00",
+              closes: "23:59",
+            },
+          },
+          breadcrumbSchema([{ name: "Emergency Service", path: "/emergency" }]),
+        ]} />
       {/* Hero */}
       <section className="w-full bg-secondary text-white py-[48px] md:py-[80px] px-[20px] md:px-[40px] text-center">
         <div className="max-w-[800px] mx-auto">

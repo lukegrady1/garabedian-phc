@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Wrench } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Gallery", path: "/gallery" }])} />
       {/* Hero Band */}
       <FadeIn>
         <section className="w-full bg-primary py-[48px] md:py-[80px] px-[20px] md:px-[40px]">

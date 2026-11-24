@@ -5,6 +5,8 @@ import { ArrowLeft, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { withBasePath } from "@/lib/base-path";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, servicePageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Commercial Plumbing, MA",
@@ -99,6 +101,20 @@ const clients = [
 export default function CommercialPage() {
   return (
     <>
+      <JsonLd data={[
+          servicePageSchema({
+            name: "Commercial Plumbing & Design-Build",
+            serviceType: "Commercial plumbing",
+            path: "/services/commercial",
+            description:
+              "Commercial and industrial plumbing and design-build in Worcester County. Gas and process piping, roof drainage, commercial kitchens, special waste, and service.",
+            offerings: capabilities,
+          }),
+          breadcrumbSchema([
+            { name: "Services", path: "/services" },
+            { name: "Commercial", path: "/services/commercial" },
+          ]),
+        ]} />
       {/* Hero */}
       <section className="relative w-full min-h-[360px] md:min-h-[460px] flex items-center overflow-hidden bg-primary text-white">
         <div className="absolute inset-0 z-0">
