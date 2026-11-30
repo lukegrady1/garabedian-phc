@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, servicePageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/commercial" },
   title: "Commercial Plumbing, MA",
   description:
     "Commercial and industrial plumbing and design-build in Worcester County. Gas and process piping, roof drainage, commercial kitchens, special waste, and service.",

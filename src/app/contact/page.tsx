@@ -18,6 +18,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 // import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us",
 };
 

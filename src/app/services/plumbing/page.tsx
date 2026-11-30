@@ -5,6 +5,7 @@ import { servicesContent } from "@/lib/services-content";
 const service = servicesContent.plumbing;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/plumbing" },
   title: service.metaTitle,
   description: service.metaDescription,
 };

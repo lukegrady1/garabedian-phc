@@ -4,6 +4,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Customer Reviews",
+  alternates: { canonical: "/reviews" },
 };
 
 export default function ReviewsLayout({

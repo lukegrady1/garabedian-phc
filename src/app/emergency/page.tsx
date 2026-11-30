@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, servicePageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/emergency" },
   title: "24/7 Emergency Service",
 };
 
