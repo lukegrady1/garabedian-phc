@@ -7,6 +7,8 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteGraph } from "@/lib/schema";
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 // Self-hosted variable fonts (latin subset, OFL-licensed, from Fontsource).
 // Avoids fetching Google Fonts at build time, which fails intermittently.
@@ -49,7 +51,9 @@ export default function RootLayout({
         <Header />
         <main className="flex-1 mt-[72px]">{children}</main>
         <Footer />
+        <SiteAnalytics />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }
